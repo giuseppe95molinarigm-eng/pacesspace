@@ -116,7 +116,8 @@ function scallopRect(x0, y0, x1, y1, r) {
 // Client (round 7): single gold line; navy band wider on the spine side (as in the sample:
 // 20pt outside, 38pt toward the spine). Drawn for a left-hand page; right-hand pages shift
 // the whole page content 18pt (CSS), so the wide band is always next to the spine.
-const FRAME = { x0: 20, y0: 23.5, x1: 556, y1: 768.5, r: 18 };
+// KDP (29 Nov): the panel keeps 0.375in+ (30pt) from the trim on the top, bottom and outside edge.
+const FRAME = { x0: 30, y0: 30, x1: 546, y1: 762, r: 18 };
 const FLAG_H = (FRAME.x1 - FRAME.x0) * 1123 / 2009; // flag-wave artwork keeps its proportions
 const HERO_CENTER_X = (FRAME.x0 + FRAME.x1) / 2;
 
@@ -139,7 +140,7 @@ const weightArea = (aspect) => STATE_AREA * Math.min(1.25, Math.max(0.85, aspect
 const SPECIAL = {
   hawaii: { w: 500, h: 380 },   // the whole island chain across the zone, every island filled
   'rhode-island': { w: 420, h: 390, cy: 418 }, // v2.1 #301: Block Island kept clear of the flag band
-  alaska: { w: 480, h: 420 },
+  alaska: { w: 456, h: 400 }, // KDP (29 Nov): the photo inside stays 0.375in+ from the trim
   michigan: { w: 430, h: 470 }, // both peninsulas large; the Upper Peninsula carries the story
 };
 

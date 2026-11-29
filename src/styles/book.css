@@ -77,7 +77,7 @@ body { font-family: var(--caslon); color: var(--ink); -webkit-print-color-adjust
 .plain-folio { position: absolute; top: 742pt; width: 60pt; text-align: center; font-size: 12pt; line-height: 20pt; color: var(--navy); }
 
 /* State-chapter footer — unchanged from the sample */
-.state-footer { position: absolute; left: 0; right: 0; bottom: 0; height: 50.76pt; }
+.state-footer { position: absolute; left: 0; right: 0; bottom: 0; height: 55.76pt; } /* KDP (29 Nov): folio 0.375in+ from the trim */
 .state-footer .band-red { position: absolute; left: 0; right: 0; top: 0; height: 3.96pt; background: var(--red-rule); }
 .state-footer .band-navy { position: absolute; left: 0; right: 0; top: 3.96pt; bottom: 0; background: var(--navy-deep); }
 .state-footer .footer-art { position: absolute; inset: 0; }
