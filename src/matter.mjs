@@ -96,9 +96,10 @@ function mapSvg(chapters, style = 'navy') {
     const [x, y] = path.centroid(f);
     if (OFFSHORE.includes(code)) { offshore.push({ code, x, y }); continue; }
     const [dx, dy] = NUDGE[code] || [0, 0];
-    // Labels keep at least ½in (36pt) clear of the fold at 594pt (v2.3 #389).
+    // Labels keep clear of the fold at 594pt (v2.3 #389): KDP's hardcover check wants text at least
+    // 0.5in inside the gutter, so the nearest edge of a label stays 0.625in (45pt) away.
     let lx = x + dx;
-    if (Math.abs(lx - 594) < 36) lx = lx < 594 ? 594 - 36 - 8 : 594 + 36 + 8;
+    if (Math.abs(lx - 594) < 55) lx = lx < 594 ? 594 - 55 : 594 + 55;
     labels.push(`<text x="${lx.toFixed(1)}" y="${(y + dy + 2.6).toFixed(1)}">${code}</text>`);
   }
   // Offshore labels in one column off the coast, at least 13pt apart.
