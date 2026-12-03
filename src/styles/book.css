@@ -5,13 +5,13 @@
 /* Body: Adobe Caslon Pro (as in the sample). Uses the installed font when present,
    otherwise the proof font in assets/fonts/local, otherwise Libre Caslon Text. */
 @font-face { font-family: 'Book Caslon'; font-weight: 400; font-style: normal;
-  src: local('Adobe Caslon Pro'), local('ACaslonPro-Regular'), url('../../assets/fonts/local/CaslonProof-Regular.otf') format('opentype'); }
+  src: local('Adobe Caslon Pro'), local('ACaslonPro-Regular'), url('../../assets/fonts/local/CaslonProof-Regular.ttf') format('truetype'); }
 @font-face { font-family: 'Book Caslon'; font-weight: 400; font-style: italic;
-  src: local('Adobe Caslon Pro Italic'), local('ACaslonPro-Italic'), url('../../assets/fonts/local/CaslonProof-Italic.otf') format('opentype'); }
+  src: local('Adobe Caslon Pro Italic'), local('ACaslonPro-Italic'), url('../../assets/fonts/local/CaslonProof-Italic.ttf') format('truetype'); }
 @font-face { font-family: 'Book Caslon'; font-weight: 700; font-style: normal;
-  src: local('Adobe Caslon Pro Bold'), local('ACaslonPro-Bold'), url('../../assets/fonts/local/CaslonProof-Bold.otf') format('opentype'); }
+  src: local('Adobe Caslon Pro Bold'), local('ACaslonPro-Bold'), url('../../assets/fonts/local/CaslonProof-Bold.ttf') format('truetype'); }
 @font-face { font-family: 'Book Caslon'; font-weight: 700; font-style: italic;
-  src: local('Adobe Caslon Pro Bold Italic'), local('ACaslonPro-BoldItalic'), url('../../assets/fonts/local/CaslonProof-BoldItalic.otf') format('opentype'); }
+  src: local('Adobe Caslon Pro Bold Italic'), local('ACaslonPro-BoldItalic'), url('../../assets/fonts/local/CaslonProof-BoldItalic.ttf') format('truetype'); }
 @font-face { font-family: 'Libre Caslon Text'; font-weight: 400; font-style: normal; src: url('../../assets/fonts/libre-caslon-text-latin-400-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Libre Caslon Text'; font-weight: 400; font-style: italic; src: url('../../assets/fonts/libre-caslon-text-latin-400-italic.woff2') format('woff2'); }
 @font-face { font-family: 'Libre Caslon Text'; font-weight: 700; font-style: normal; src: url('../../assets/fonts/libre-caslon-text-latin-700-normal.woff2') format('woff2'); }
