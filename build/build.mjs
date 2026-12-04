@@ -32,6 +32,9 @@ import {
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'output');
 const MANUSCRIPT = path.join(root, 'manuscript/Made_in_the_USA_BASE.docx');
+// TRIM=8.5x11 builds only the 8.5 x 11 paperback interior (the client's paperback is locked to
+// that trim on KDP): the same 594pt design pages, 18pt wider on the outside edge.
+const WIDE = process.env.TRIM === '8.5x11';
 const FIRST_STATE_FOLIO = 12; // pages 10–11 are the culinary map spread; Alabama's hero is a left page
 
 const { chapters, skipped } = await readManuscript(MANUSCRIPT);
@@ -47,12 +50,12 @@ for (const k of ['copyright', 'dedication', 'notes', 'map', 'welcome', 'temperat
 function html({ title, body }) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${title}</title>
 <base href="${pathToFileURL(root + '/').href}"><link rel="stylesheet" href="src/styles/book.css"></head>
-<body data-first-folio="1">
+<body data-first-folio="1"${WIDE ? ' class="wide"' : ''}>
 <template id="footer-shell">${stateFooter('')}</template>
 ${body}</body></html>`;
 }
 
-for (const old of ['previews', 'states', 'ready']) await rm(path.join(out, old), { recursive: true, force: true });
+if (!WIDE) for (const old of ['previews', 'states', 'ready']) await rm(path.join(out, old), { recursive: true, force: true });
 for (const old of ['01_General_Pages_Corrected.pdf', '00_Internal_Proof_with_markers.pdf']) await rm(path.join(out, old), { force: true });
 await mkdir(path.join(out, 'states'), { recursive: true });
 await mkdir(path.join(root, 'dist'), { recursive: true });
@@ -129,10 +132,10 @@ if (process.env.PREVIEWS) {
 // top, bottom and outside edge (KDP adds no bleed on the binding side). Each page sits in a
 // larger sheet; real artwork fills the bleed: page backgrounds (hero and closer navy), footer
 // bands, story flags and the photo spreads, which were laid out 9pt past the trim from the start.
-await page.evaluate((B) => {
+await page.evaluate((width) => {
   document.body.classList.add('bleed');
   const size = document.createElement('style');
-  size.textContent = '@page { size: 8.375in 11.25in; margin: 0; }';
+  size.textContent = `@page { size: ${width}in 11.25in; margin: 0; }`;
   document.head.appendChild(size);
   for (const sec of document.querySelectorAll('section.page')) {
     const sheet = document.createElement('div');
@@ -141,10 +144,16 @@ await page.evaluate((B) => {
     sec.before(sheet);
     sheet.appendChild(sec);
   }
-}, 9);
+}, WIDE ? 8.625 : 8.375);
 const printBytes = await page.pdf({ preferCSSPageSize: true, printBackground: true });
 await browser.close();
 await rm(path.join(root, 'dist'), { recursive: true, force: true });
+if (WIDE) {
+  const file = path.join(out, 'Made_in_the_USA_KDP_Paperback_8.5x11_Interior.pdf');
+  await writeFile(file, printBytes);
+  execFileSync('python3', [path.join(root, 'build/trimbox.py'), file, '621'], { stdio: 'inherit' });
+  process.exit(0);
+}
 await writeFile(path.join(out, 'Made_in_the_USA_KDP_Hardcover_Interior.pdf'), printBytes);
 execFileSync('python3', [path.join(root, 'build/trimbox.py'), path.join(out, 'Made_in_the_USA_KDP_Hardcover_Interior.pdf')], { stdio: 'inherit' });
 // Paperback and hardcover share the interior (same trim, bleed and margins; both ISBNs on the copyright page).

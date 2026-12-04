@@ -438,3 +438,17 @@ body { font-family: var(--caslon); color: var(--ink); -webkit-print-color-adjust
 /* KDP preflight (25 Nov): the page's own background box stopped exactly at the trim and was read
    as "insufficient bleed". In the bleed file the sheet (trim + bleed) carries the colour instead. */
 .bleed .sheet > .page { background: transparent !important; }
+/* Paperback at 8.5 x 11 (TRIM=8.5x11): sheets 18pt wider, the extra width on the outside edge, so
+   margins become 0.875in inside and out. Bleeding artwork reaches 27pt past the design page. */
+.wide.bleed .sheet { width: 621pt; }
+.wide.bleed .sheet.verso > .page { left: 27pt; }
+.wide.bleed .state-footer .band-red { left: -27pt; right: -27pt; }
+.wide.bleed .state-footer .band-navy { left: -27pt; right: -27pt; bottom: -9pt; }
+.wide .recto .state-footer .footer-art { transform: translateX(7.2pt); } /* centred on the text block and trim */
+.wide .verso .state-footer .footer-art { transform: translateX(-10.8pt); }
+.wide .verso.food[data-spread] .live { left: -27pt !important; }
+.wide .recto.food[data-spread] .live { right: -27pt !important; }
+/* Map spread: the map is clipped at the fold only, so the footer band still runs into the bleed. */
+.bleed .page.map { overflow: visible; }
+.bleed .page.map.verso { clip-path: inset(-9pt 0 -9pt -27pt); }
+.bleed .page.map.recto { clip-path: inset(-9pt -27pt -9pt 0); }

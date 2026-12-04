@@ -6,7 +6,8 @@ import pymupdf
 
 B = 9.0
 doc = pymupdf.open(sys.argv[1])
-W, H = 603.0, 810.0  # 8.375 × 11.25 in exactly (Chrome rounds the width up by a fraction of a point)
+# 8.375 × 11.25 in exactly (Chrome rounds the width up by a fraction of a point); 621pt for 8.5 x 11 trim
+W, H = float(sys.argv[2]) if len(sys.argv) > 2 else 603.0, 810.0
 for i, page in enumerate(doc):
     page.set_mediabox(pymupdf.Rect(0, 0, W, H))
     r = page.rect

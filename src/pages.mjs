@@ -296,6 +296,9 @@ export function recipeFlow(ch, attrs = '') {
 
 // Photo pages use the text margins (client, L5); photo spreads run full bleed (v2.2 #337).
 export const BLEED = 9; // 0.125in print bleed (KDP)
+// Paperback at 8.5 x 11 (TRIM=8.5x11): pages are 0.25in wider, all of it on the outside edge,
+// so pictures that run off the page reach 9 + 18 = 27pt past the 594pt design page.
+export const BLEED_X = process.env.TRIM === '8.5x11' ? 27 : BLEED;
 // Spread pictures moved sideways so the dish clears the binding (v2.3 #388), in pt.
 const SPREAD_SHIFT = { louisiana: { x: 36 } };
 const tipList = (items) => `<ul>${items.map((t) => `<li>${flatStar({ size: 7, color: '#bb9554', opacity: 0.6 })}<span>${esc(t)}</span></li>`).join('')}</ul>`;
@@ -315,10 +318,10 @@ function foodPages(ch, notes = null) {
         let style = '';
         if (ill.pages === 2) {
           const { x = 0 } = SPREAD_SHIFT[ch.slug] || {};
-          const zoom = 1 + (2 * Math.abs(x)) / (594 * 2 + 2 * BLEED) + 0.002;
-          const W = (594 * 2 + 2 * BLEED) * zoom, H = (792 + 2 * BLEED) * zoom;
-          const left = -BLEED - (W - (594 * 2 + 2 * BLEED)) / 2 + x; // spread coordinates
-          const ml = half ? left - 594 : left + BLEED;
+          const zoom = 1 + (2 * Math.abs(x)) / (594 * 2 + 2 * BLEED_X) + 0.002;
+          const W = (594 * 2 + 2 * BLEED_X) * zoom, H = (792 + 2 * BLEED) * zoom;
+          const left = -BLEED_X - (W - (594 * 2 + 2 * BLEED_X)) / 2 + x; // spread coordinates
+          const ml = half ? left - 594 : left + BLEED_X;
           style = `width:${W.toFixed(2)}pt;height:${H.toFixed(2)}pt;max-width:none;margin-left:${ml.toFixed(2)}pt;margin-top:${(-(H - 792 - 2 * BLEED) / 2).toFixed(2)}pt`;
         }
         inner = `<figure class="full${ill.pages === 2 ? ' spread' : ''}"><img src="${file}" alt="${esc(ill.description)}" style="${style}"></figure>`;
